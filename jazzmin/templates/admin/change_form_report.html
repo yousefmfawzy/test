@@ -1,0 +1,20 @@
+{% extends "admin/change_form.html" %}
+
+
+{% block submit_buttons_bottom %}
+<div class="form-group">
+    <input type="submit" class="btn {{ jazzmin_ui.button_classes.info }} form-control" value="عرض التقرير" name="_viewer">
+</div>
+        <div class="form-group">
+            <input type="submit" class="btn {{ jazzmin_ui.button_classes.info }} form-control" value="تحميل pdf وطباعة" name="_pdf">
+        </div>
+
+        
+        <div class="form-group">
+            <input type="submit" class="btn {{ jazzmin_ui.button_classes.info }} form-control" value="تحميل التقرير xlsx" name="_xlsx">
+        </div>
+    
+    
+        
+    
+{% endblock %}

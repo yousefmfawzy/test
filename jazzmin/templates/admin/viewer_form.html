@@ -1,0 +1,147 @@
+{% load static %}
+<html dir="rtl">
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <head>
+
+        <title>{{title}}</title>
+
+
+
+       
+        <style>
+            @media print {
+            @page {
+                
+                margin: 0mm 0mm 0mm 0mm;
+                width: {{size.width}};
+                height: {{size.height}};
+                
+                margin-top: {{margin.top}};
+                margin-bottom: {{margin.bottom}};
+                margin-left: {{margin.left}};
+                margin-right: {{margin.right}};
+                
+                
+            }
+            .content {
+                width:{{size.width}};
+            }
+            
+            
+           
+    
+            }
+    
+    
+    
+    
+         
+    
+        </style>
+    
+        
+<style>
+    @page {
+        @bottom-center {
+            content: "صفحة (" counter(page) ") من (" counter(pages) ")";
+            font-size: 11px;
+            margin-bottom: 2mm;
+        }
+
+        
+
+
+    }
+</style>
+  
+<style>
+    
+</style>
+
+<body>
+
+<div class="content">
+    {% block header_page %}
+        <div class="row bb-0" >
+            <div class="col-4 text-sm p-0 mb-0" >
+                <address>
+                    <center>
+                        {% for address in address_list %}
+                            {{address}}<br>
+                        {% endfor %}
+                    </center>
+                </address>
+            </div>
+            <!-- /.col -->
+            <div class="col-4 p-0 mb-0 text-sm">
+                <center>
+                            <div class="text-sm">
+                                بسم الله الرحمن الرحيم
+                            </div>
+                        <address>
+
+                            <img src="{{logo}}" class="" style="width: 130px; hight: 130px;" alt="">
+
+                        </address>
+
+
+
+
+
+
+                </center>
+            </div>
+            <!-- /.col -->
+            <div class="col-4 p-0 mb-0 text-sm pr-3" style="text-align: right;">
+                <br>
+ 
+                 <div class="row">
+                         الرقم: 
+                         <b class="text-red">
+                             {{number_report}}
+                         </b>
+ 
+                    
+                     
+                    
+                 </div>
+ 
+                 <div class="row">
+                         التاريخ:
+                     {{date_report}}
+                 </div>
+ 
+             </div>
+            <!-- /.col -->
+        </div>
+    {% endblock %}
+
+    {% block title_report %}
+    <div class="col-12 mt-0 mb-3">
+        <table style="width: 100%;">
+            <tbody>
+                <tr>
+                    <td style="height: 33px;text-align: center;font-size: small;background-color: rgb(27, 196, 196);border-radius: 20px 20px 20px 20px;">
+                        <b>
+                            {{title_report}}
+
+                        </b>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% endblock %}
+
+    {{report_result_fieldsets_html}}
+    {{report_result_inlines_html}}
+
+</div >
+
+
+
+</body>
+
+
+</html>

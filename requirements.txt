@@ -1,0 +1,7 @@
+Django<5
+django-api-admin
+django-currentuser
+django-pwa
+django-weasyprint
+openpyxl
+pandas
