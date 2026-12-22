@@ -19,10 +19,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-h5t0m=215!do#)(27oe&8zo_23qrn_hp-(4lkj306+2s^b*vj8'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'only-for-local-development')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ["rustaqmoi.com","127.0.0.1"]
 
@@ -103,16 +103,6 @@ DATABASES = {
 
 }
 
-"""DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'rustaqmo_test',
-        'USER': 'rustaqmo',
-        'PASSWORD': '',
-        'HOST': 'localhost',
-        'PORT': '3306',
-    }
-}"""
 
 
 # Password validation
